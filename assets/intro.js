@@ -85,7 +85,9 @@ if (splash && video) {
     }
 
     // Trigger user-activation unlock inside the game's AudioContext listener.
-    window.dispatchEvent(new Event('keydown'));
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Shift', code: 'ShiftLeft', shiftKey: true })
+    );
 
     video.pause();
     splash.classList.add('is-leaving');
