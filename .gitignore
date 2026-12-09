@@ -2,3 +2,5 @@
 *.wav
 __pycache__/
 node_modules/
+dist/
+assets/长明.mp4

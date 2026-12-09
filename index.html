@@ -7,13 +7,43 @@
   <link rel="icon" href="data:," />
   <meta name="description" content="随保生大帝入山采药，为村庄制灯守夜，再走进今日同安灯坊，亲手为龙虎灯添彩。" />
   <title>龙虎灯 · 灯与人</title>
-  <script type="module" crossorigin src="./assets/index-B1FLOu3V.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/index-B1FLOu3V.js">
   <link rel="stylesheet" crossorigin href="./assets/index-DSmQS3a5.css">
+  <link rel="stylesheet" href="./assets/intro.css">
 </head>
-<body>
+<body class="intro-active">
+  <div id="intro-splash" role="region" aria-label="片头视频：长明，点击任意处进入交互体验">
+    <video id="intro-video" src="./assets/changming.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <p id="intro-prompt" class="intro-prompt" aria-hidden="true">点击任意处进入</p>
+    <p id="intro-error" class="intro-error" role="alert" hidden></p>
+    <button id="intro-sound" class="intro-sound is-muted" type="button" aria-label="开启视频声音" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
+        <g class="intro-sound-waves"><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></g>
+        <path class="intro-sound-muted" d="m17 9 5 6m0-6-5 6"/>
+      </svg>
+    </button>
+  </div>
   <main id="game" aria-label="龙虎灯互动作品"></main>
   <div id="rotate" role="status"><p>请横屏体验，留出制灯与行走的空间</p></div>
   <div id="tooltip" role="tooltip" hidden></div>
   <div id="announcer" class="sr-only" aria-live="polite"></div>
+  <button id="restart-trigger" class="restart-trigger" type="button" aria-label="重新开始" title="重新开始">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+  </button>
+  <div id="restart-dialog" class="restart-backdrop" role="presentation" hidden>
+    <div class="restart-modal" role="dialog" aria-modal="true" aria-labelledby="restart-dialog-title" aria-describedby="restart-dialog-desc">
+      <h2 id="restart-dialog-title">重新开始</h2>
+      <p id="restart-dialog-desc">确定要清空当前进度，从头重新开始体验吗？</p>
+      <div class="restart-actions">
+        <button id="restart-cancel" class="restart-btn restart-btn-cancel" type="button">取消</button>
+        <button id="restart-confirm" class="restart-btn restart-btn-confirm" type="button">确定重新开始</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./assets/intro.js"></script>
 </body>
 </html>

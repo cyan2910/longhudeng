@@ -1,0 +1,311 @@
+body.intro-active #rotate {
+  display: none !important;
+}
+
+#intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity .65s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#intro-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+  pointer-events: none;
+}
+
+.intro-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: rgba(255, 250, 240, .92);
+  font-family: LanternSong, "Songti SC", STSong, serif;
+  font-size: clamp(14px, 1.3vw, 18px);
+  letter-spacing: .22em;
+  text-indent: .22em;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: introPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes introPulse {
+  0%, 100% {
+    opacity: .62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.intro-sound {
+  position: fixed;
+  z-index: 10001;
+  right: max(36px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid rgba(255, 245, 224, .35);
+  border-radius: 50%;
+  background: rgba(17, 17, 17, .55);
+  color: #f4e9d4;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity .2s, background .2s;
+  touch-action: manipulation;
+}
+
+.intro-sound:hover {
+  background: rgba(17, 17, 17, .78);
+}
+
+.intro-sound:focus-visible {
+  outline: 2px solid #c29c55;
+  outline-offset: 4px;
+}
+
+.intro-sound svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.intro-sound-muted,
+.intro-sound.is-muted .intro-sound-waves {
+  display: none;
+}
+
+.intro-sound.is-muted .intro-sound-muted {
+  display: block;
+}
+
+.intro-error {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(560px, 86vw);
+  margin: 0;
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 232, 186, .35);
+  background: rgba(17, 17, 17, .88);
+  color: #f4e9d4;
+  font-family: LanternSong, "Songti SC", STSong, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+  z-index: 10002;
+}
+
+.intro-error[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-prompt {
+    animation: none;
+  }
+}
+
+body.intro-active .restart-trigger {
+  display: none;
+}
+
+.restart-trigger {
+  position: fixed;
+  z-index: 140;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(114px, calc(env(safe-area-inset-right, 0px) + 114px));
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid #255b4c2b;
+  border-radius: 50%;
+  background: #faf7ef66;
+  color: #255b4c;
+  cursor: pointer;
+  opacity: .78;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity .2s, background .2s, transform .2s;
+  touch-action: manipulation;
+}
+
+.restart-trigger:hover {
+  opacity: 1;
+  background: #faf7efa6;
+}
+
+.restart-trigger:focus-visible {
+  outline: 2px solid #c29c55;
+  outline-offset: 4px;
+}
+
+.restart-trigger svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  pointer-events: none;
+}
+
+html[data-time=night] .restart-trigger,
+body.ending-mode .restart-trigger {
+  background: #171b2266;
+  color: #dfcfac;
+  border-color: #dfcfac33;
+}
+
+html[data-time=night] .restart-trigger:hover,
+body.ending-mode .restart-trigger:hover {
+  background: #171b22aa;
+}
+
+body.ending-mode .restart-trigger {
+  right: max(36px, env(safe-area-inset-right, 0px));
+}
+
+@media (orientation: portrait) {
+  .restart-trigger {
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(98px, calc(env(safe-area-inset-right, 0px) + 98px));
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  body.ending-mode .restart-trigger {
+    right: max(36px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.restart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 24, 22, .48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.restart-backdrop[hidden] {
+  display: none;
+}
+
+.restart-modal {
+  width: min(400px, 90vw);
+  padding: 28px 28px 24px;
+  border-radius: 16px;
+  background: #faf7ef;
+  color: #193f37;
+  border: 1px solid #255b4c26;
+  box-shadow: 0 24px 70px rgba(12, 26, 22, .28);
+  font-family: LanternSong, "Songti SC", STSong, serif;
+  text-align: center;
+}
+
+.restart-modal h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.restart-modal p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.75;
+  opacity: .82;
+  letter-spacing: .04em;
+}
+
+html[data-time=night] .restart-modal,
+body.ending-mode .restart-modal {
+  background: #171c26;
+  color: #f4e9d4;
+  border-color: #dfcfac33;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+.restart-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.restart-btn {
+  min-width: 112px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: background .2s, opacity .2s;
+}
+
+.restart-btn-cancel {
+  border: 1px solid #255b4c38;
+  background: transparent;
+  color: inherit;
+}
+
+.restart-btn-confirm {
+  border: 1px solid transparent;
+  background: #255b4c;
+  color: #faf7ef;
+}
+
+.restart-btn:hover {
+  opacity: .9;
+}
+
+.restart-btn:focus-visible {
+  outline: 2px solid #c29c55;
+  outline-offset: 3px;
+}
+
+html[data-time=night] .restart-btn-cancel,
+body.ending-mode .restart-btn-cancel {
+  border-color: #dfcfac44;
+}
+
+html[data-time=night] .restart-btn-confirm,
+body.ending-mode .restart-btn-confirm {
+  background: #dfc398;
+  color: #171c26;
+}

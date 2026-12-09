@@ -10,21 +10,29 @@
 
 ## 本地运行
 
-无需构建，任选一种方式通过本地 HTTP 服务打开即可（不要直接双击 `index.html`，音频、模型和浏览器安全限制要求 HTTP 环境）：
+无需构建，也无需提前安装额外运行环境。
 
-- Python（macOS / Windows / Linux 自带或易装）：
+### 一键启动（推荐）
 
-  ```bash
-  cd 本目录
-  python3 -m http.server 5174
-  ```
+- **macOS**：双击 [`启动-Mac.command`](./启动-Mac.command)（若首次拦截，右键选择「打开」即可）。
+- **Windows**：双击 [`启动-Windows.bat`](./启动-Windows.bat)。
 
-  然后浏览器打开 http://127.0.0.1:5174/
+启动后会自动开启支持视频流媒体 `Range` 请求的本地 HTTP 服务，并打开浏览器访问 `http://127.0.0.1:5174/`（进入网页后先循环播放片头视频《长明》，点击屏幕任意位置进入交互体验）。更多细节见 [`使用说明.txt`](./使用说明.txt)。
+
+### 命令行手动启动
+
+不要直接双击 `index.html`（音频、视频、模型和浏览器安全限制要求 HTTP 环境）：
 
 - Node.js：
 
   ```bash
-  npx serve .
+  node server/server.mjs
+  ```
+
+- Python 3（内置支持视频 Range 请求）：
+
+  ```bash
+  python3 server/server.py
   ```
 
 游戏进度保存在浏览器本地存储中；清除站点数据或更换浏览器会重新开始。
@@ -32,8 +40,12 @@
 ## 目录结构
 
 ```
-index.html          入口页面
-assets/             构建产物（JS/CSS）与图片素材
+index.html          入口页面（含片头循环视频与交互入口）
+启动-Mac.command    macOS 一键启动脚本
+启动-Windows.bat    Windows 一键启动脚本
+使用说明.txt        本地部署说明
+server/             跨平台本地 HTTP 服务（支持 Range 视频流）
+assets/             构建产物（JS/CSS）、片头视频与图片素材
 media/audio/        音效与背景音乐（m4a）
 media/ending/       结局 3D 场景素材（含 lantern-blessings.glb）
 第三方许可/          Phaser、three.js 的开源许可文本
